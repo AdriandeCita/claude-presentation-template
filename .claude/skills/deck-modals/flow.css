@@ -1,0 +1,64 @@
+/* Diagram-modal building blocks, taken from presentation.html.
+   Needs the deck's theme variables (--card, --border, --flow-bg, --gpu*, ...). */
+
+/* Logos (sources: lobehub/lobe-icons, project repos) */
+.lg{display:inline-block;width:1.1rem;height:1.1rem;flex-shrink:0;vertical-align:middle;
+  background:center/contain no-repeat}
+.lg.r{border-radius:4px}
+.lg.wm{width:4.2rem;height:.9rem}
+.lg.lg2{width:1.5rem;height:1.5rem}
+/* Example logo class: one per logo, data URI inlined (see SKILL.md) */
+.lg-example{background-image:url(data:image/svg+xml;base64,...)}
+/* light grey (#e5e7eb) monochrome logos would vanish on a light slide */
+html[data-theme=light] .lg-example{filter:invert(.85)}
+
+/* Hosting modals: flow scheme */
+.mi.wide{max-width:1320px;padding:1.6rem 1.8rem 1.8rem}
+.mi.wide .flow{zoom:1.7;margin-bottom:0}
+.mi.wide h2{font-size:1.3rem}
+.mi.wide h2{margin-bottom:.8rem;padding-right:2rem}
+.mi.wide .sc2 p{font-size:.68rem}
+.mi.wide .sc2 .ic{font-size:1rem;margin-bottom:.2rem}
+.mi h2 .lg{width:1.3rem;height:1.3rem;margin-right:.35rem;vertical-align:-.2rem}
+.mi h2 .lg.wm{width:5rem;height:1.05rem;vertical-align:-.1rem}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:.4rem;
+  background:var(--flow-bg);border:1px solid var(--border);border-radius:8px;padding:.9rem;margin-bottom:.9rem}
+.fcol{display:flex;flex-direction:column;gap:.35rem;align-items:stretch}
+.fnode{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.45rem .6rem;
+  display:flex;flex-direction:column;align-items:center;gap:.25rem;font-size:.6rem;font-weight:600;
+  text-align:center;line-height:1.3}
+.fnode small{display:block;color:var(--muted);font-size:.5rem;font-weight:400}
+.fnode.row.nw small{white-space:nowrap}
+.flow>.fcol,.flow>.fgrid,.flow>.pods{flex:1 1 0;min-width:0}
+.flow>.farr{flex:0 0 auto}
+.flow>.fnode{flex:0 0 4.6rem}
+.flow>.fnode.gwn{flex-basis:5.8rem}
+.pods{display:flex;align-items:stretch;gap:.3rem}
+.pods>span{align-self:center;color:var(--gpu);font-size:.8rem}
+.pod{flex:1;min-width:0;display:flex;flex-direction:column;gap:.3rem}
+.pod .fnode{padding:.35rem .4rem}
+.pod .gpun{flex:1;justify-content:center}
+.gpuc{display:flex;flex-direction:column;gap:.3rem;align-items:center}
+.gpuc .nodes{display:flex;gap:.3rem;align-items:center}
+.gpuc .nodes>span{color:var(--gpu);font-size:.7rem}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+.fgrid .wide{grid-column:1/-1;justify-content:center}
+.fgrid>.fnode{min-width:0;padding:.4rem .35rem;gap:.3rem}
+.flow{gap:.3rem}
+.lg.wmb{width:4.8rem;height:1.05rem}
+.fnode.hl{border-color:var(--accent);background:var(--blue-bg)}
+.fnode.dash{border-style:dashed;background:none}
+.fnode.row{flex-direction:row;justify-content:flex-start;gap:.45rem;text-align:left}
+.fnode .lgs{display:flex;gap:.3rem;justify-content:center}
+.fnode .em{font-size:1.1rem;line-height:1}
+.farr{color:var(--sub);font-size:1.2rem;line-height:1;gap:.15rem;display:flex;flex-direction:column;align-items:center;
+  font-family:monospace;flex-shrink:0}
+.farr small{font-size:.44rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.gpun{text-align:center;background:var(--gpu-bg);border:1px solid var(--gpu-bd);border-radius:6px;padding:.4rem .5rem;
+  display:flex;flex-direction:column;gap:.3rem;font-size:.5rem;color:var(--sub);align-items:center}
+.gpus{display:grid;grid-template-columns:repeat(4,.5rem);gap:.15rem}
+.gpus i{width:.5rem;height:.5rem;background:var(--gpu);border-radius:2px;opacity:.85}
+.gpus.one{grid-template-columns:repeat(2,.7rem)}
+.gpus.one i{width:.7rem;height:.7rem}
+.fabric{font-size:.46rem;color:var(--gpu);text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.mi .tip{font-size:.62rem;color:var(--muted);margin:.7rem 0 0;line-height:1.5}
